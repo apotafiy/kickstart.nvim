@@ -30,7 +30,7 @@ return {
             local keys = vim.api.nvim_replace_termcodes('<CR>', true, false, true)
             vim.api.nvim_feedkeys(keys, 'n', false)
           end
-        end, { buffer = args.buf })
+        end, { buffer = args.buf, desc = 'Continue Markdown todo' })
 
         -- Leader+c for creating/toggling todos
         vim.keymap.set('n', '<leader>c', function()
@@ -76,7 +76,7 @@ return {
             local cursor_col = #(indent_str .. '- [ ] ')
             vim.api.nvim_win_set_cursor(0, { cursor_row, cursor_col })
           end
-        end, { buffer = args.buf })
+        end, { buffer = args.buf, desc = 'Create/toggle Markdown todo' })
       end,
     })
   end,

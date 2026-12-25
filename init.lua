@@ -179,14 +179,14 @@ vim.opt.foldenable = true
 
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
-vim.keymap.set({ 'i', 'n', 'v' }, 'kj', '<Esc>', { noremap = true, silent = true })
+vim.keymap.set({ 'i', 'n', 'v' }, 'kj', '<Esc>', { desc = 'Escape to normal mode', silent = true })
 
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Clear search highlights' })
 
 -- Diagnostic keymaps
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic location list' })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -214,12 +214,12 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 
--- Set scroll up/down only third of a page instead half page
-vim.api.nvim_set_keymap('n', '<C-d>', '10j', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-u>', '10k', { noremap = true, silent = true })
+-- Set scroll up/down only 10 lines instead half page
+vim.keymap.set('n', '<C-d>', '10j', { desc = 'Move down 10 lines', silent = true })
+vim.keymap.set('n', '<C-u>', '10k', { desc = 'Move up 10 lines', silent = true })
 
 -- Set search and replace shortcut
-vim.api.nvim_set_keymap('n', 'S', ':%s///g<Left><Left><Left>', { noremap = true, silent = false })
+vim.keymap.set('n', 'S', ':%s///g<Left><Left><Left>', { desc = 'Substitute in file' })
 
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
@@ -360,12 +360,14 @@ require('lazy').setup({
       -- Document existing key chains
       spec = {
         { '<leader>c', group = '[C]ode', mode = { 'n', 'x' } },
-        { '<leader>d', group = '[D]ocument' },
+        { '<leader>d', group = '[D]ocument / Debug' },
+        { '<leader>l', group = '[L]aTeX (VimTeX)', mode = { 'n', 'x' } },
         { '<leader>r', group = '[R]ename' },
         { '<leader>s', group = '[S]earch' },
         { '<leader>w', group = '[W]orkspace' },
         { '<leader>t', group = '[T]oggle' },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+        { '<C-b>', group = 'Tmux/Nvim navigation' },
         { 'gp', group = 'Goto Preview' },
         { 'gpd', desc = 'Definition' },
         { 'gpt', desc = 'Type definition' },
@@ -978,7 +980,23 @@ require('lazy').setup({
     main = 'nvim-treesitter', -- Sets main module to use for opts
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
     opts = {
-      ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'go', 'python', 'typescript', 'tsx' },
+      ensure_installed = {
+        'bash',
+        'c',
+        'diff',
+        'html',
+        'lua',
+        'luadoc',
+        'markdown',
+        'markdown_inline',
+        'query',
+        'vim',
+        'vimdoc',
+        'go',
+        'python',
+        'typescript',
+        'tsx',
+      },
       -- Autoinstall languages that are not installed
       auto_install = true,
       highlight = {
